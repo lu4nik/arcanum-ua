@@ -12,10 +12,12 @@
 
 | | |
 |---|---|
-| ![Головне меню](docs/screenshots/main-menu.png) | ![Створення персонажа](docs/screenshots/character-creation.png) |
-| ![Діалог](docs/screenshots/dialogue.png) | ![Інвентар](docs/screenshots/inventory.png) |
+| ![Головне меню](docs/screenshots/main-menu.jpg) | ![Вибір персонажа](docs/screenshots/character-creation.jpg) |
+| ![Діалог](docs/screenshots/dialogue.jpg) | ![Журнал](docs/screenshots/journal.jpg) |
+| ![Лист персонажа](docs/screenshots/character.jpg) | ![Інвентар](docs/screenshots/inventory.jpg) |
 
-![Лист персонажа](docs/screenshots/character.png)
+Знято на [нашому рушії](https://github.com/lu4nik/arcanum-ce) зі згладжуванням, а все, крім меню, ще й з
+2.5D-світлом. На оригінальному `Arcanum.exe` тексти ті самі, а картинка звичайна.
 
 ## Завантажити
 
@@ -25,17 +27,23 @@
 Потрібна власна ліцензійна копія гри (GOG або Steam). Перевірено на Windows: GOG-версія +
 Unofficial Arcanum Patch.
 
-## Наш рушій для Mac: lu4nik/arcanum-ce
+## Наш рушій для Mac і Windows: lu4nik/arcanum-ce
 
 Переклад працює і з оригінальним `Arcanum.exe`, але сам я граю на Mac у власній збірці рушія:
-**[lu4nik/arcanum-ce → Releases](https://github.com/lu4nik/arcanum-ce/releases)** (Apple Silicon,
-macOS 12+). Це фанатський проєкт «для себе»: збірку я підкручую, доки грати не стане зручно, і не
+**[lu4nik/arcanum-ce → Releases](https://github.com/lu4nik/arcanum-ce/releases)** (Mac на
+Apple Silicon з macOS 12+ або Windows). Це фанатський проєкт «для себе»: збірку я підкручую, доки грати не стане зручно, і не
 тримаюся за оригінальний досвід, якщо щось можна зробити зручніше. Зроблено за допомогою ШІ (Claude),
 безкоштовно й некомерційно, на основі відкритого рушія
-[Arcanum Community Edition](https://github.com/alexbatalov/arcanum-ce). Збірки для Windows — можливо, згодом.
+[Arcanum Community Edition](https://github.com/alexbatalov/arcanum-ce). Збірка для Windows
+перевірена менше, ніж для Mac.
 
 Що там є, чого нема в оригінальній грі:
 
+- **2.5D-світло й погода** (експериментальні, спершу вимкнені): ліхтарі, свічки й вогнища освітлюють
+  сцену і кидають тіні, вода рухається й відбиває світло, дощ, сніг і туман залежать від місцевості.
+  «Налаштування» → «Відео» або Shift+F9.
+- **Збереження на кількох комп'ютерах:** через спільну теку Google Drive, iCloud, Syncthing тощо
+  (`SaveSync` у `HighRes/config.ini`).
 - **Геймпад як годиться:** DualSense, DualShock 4, Xbox, Switch Pro. Курсор стіком або тачпадом
   (на об'єктах він ненадовго «прилипає»), ◻ стрибає на найближчу людину, двері чи скриню,
   хрестовина ходить кнопками у вікнах, речами в інвентарі й репліками в розмові, ○ закриває вікна,
@@ -67,6 +75,7 @@ macOS 12+). Це фанатський проєкт «для себе»: збір
 - Шрифти гри з кирилицею: меню й назви (Morpheus, morph30/morph15) зібрано з оригінальних латинських
   літер самої гри, вкладки журналу й рубрики газети (zurich16) намальовано попіксельно в стилі
   оригіналу, решту домальовано з вільних шрифтів (див. `dist-docs/ШРИФТИ.txt`).
+- Необов'язково: докладні описи предметів, українська версія мода Arcanum Item Description Project (тека `AID` в архіві).
 - Озвучка лишається англійською.
 
 ## Вміст репозиторію
