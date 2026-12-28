@@ -74,20 +74,39 @@ def substitute(data: bytes, replacements):
     out.append(data[pos:])
     return b''.join(out)
 
-def validate_pair(src: bytes, dst: bytes, kind: str):
+# Entries that exist only in uk/. Not in source/, so the structure check skips
+# them. Path under uk/ -> keys.
+#  - mes: labels for options our arcanum-ce engine adds (it reads them by number
+#    and falls back to English).
+#  - dlg: our fixes for vanilla dead ends (a PC option the original forgot).
+#    The engine lists a node's options as the entries after it up to the next
+#    NPC line, so an extra option must sit right after its node's last option.
+ENGINE_EXTRA_KEYS = {
+    'mes/options_ui.mes': {b'206', b'207', b'208', b'209', b'290', b'291', b'292', b'293', b'294'},
+    # Brigitte node 90: if you already asked about her mood (lf6), only the
+    # rude reply was left. Neutral exit.
+    'dlg/01483brigitte.dlg': {b'93'},
+}
+
+def validate_pair(src: bytes, dst: bytes, kind: str, rel: str = ''):
     """Structural QA: translation must mirror source exactly except text fields.
-    Returns list of problem strings (empty = OK)."""
+    rel (path under uk/) selects ENGINE_EXTRA_KEYS. Returns list of problem
+    strings (empty = OK)."""
     problems = []
     try:
         if kind == 'mes':
-            a, b = parse_mes(src), parse_mes(dst)
+            extra = ENGINE_EXTRA_KEYS.get(rel, set())
+            a = parse_mes(src)
+            b = [e for e in parse_mes(dst) if e['key'].strip() not in extra]
             if len(a) != len(b):
                 return [f'entry count {len(a)} != {len(b)}']
             for ea, eb in zip(a, b):
                 if ea['key'].strip() != eb['key'].strip():
                     problems.append(f'key mismatch: {ea["key"]!r} vs {eb["key"]!r}')
         elif kind == 'dlg':
-            a, b = parse_dlg(src), parse_dlg(dst)
+            extra = ENGINE_EXTRA_KEYS.get(rel, set())
+            a = parse_dlg(src)
+            b = [e for e in parse_dlg(dst) if e['num'].strip() not in extra]
             if len(a) != len(b):
                 return [f'line count {len(a)} != {len(b)}']
             for la, lb in zip(a, b):
